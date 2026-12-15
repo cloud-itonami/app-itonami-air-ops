@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-air-ops
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.airopsdispatch.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-air-ops")
+  (:iri-base "https://itonami.cloud/ns/air-ops-dispatch#")
+
+  (class :air-ops-dispatch/FlightPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:air-ops-dispatch/DomainGovernedArtifact])
+    (:primary-key :air-ops-dispatch/entityId)
+    (:required [:air-ops-dispatch/entityId :air-ops-dispatch/icaoFlightNumber :air-ops-dispatch/departureAerodrome :air-ops-dispatch/arrivalAerodrome :air-ops-dispatch/plannedFuelKg :air-ops-dispatch/filedAt :air-ops-dispatch/isFiled])
+    (:invariant "A FlightPlan cannot transition to filed state unless all required routing and fuel properties are populated.")
+    (:meaning "governs the state transitions of a flight plan from draft to filed to active"))
+
+  (class :air-ops-dispatch/DispatchBrief
+    (:extends [:kotoba/Resource])
+    (:implements [:air-ops-dispatch/DomainGovernedArtifact])
+    (:primary-key :air-ops-dispatch/entityId)
+    (:required [:air-ops-dispatch/entityId :air-ops-dispatch/flightNumber :air-ops-dispatch/routeDistanceNm :air-ops-dispatch/enRouteWeatherSummary :air-ops-dispatch/notamCount :air-ops-dispatch/issuedAt :air-ops-dispatch/isReleased])
+    (:invariant "A DispatchBrief cannot be released if any referenced NotamRecord has expired before the planned departure time.")
+    (:meaning "ensures a dispatch brief references valid and active NOTAMs at time of release"))
+
+  (class :air-ops-dispatch/NotamRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:air-ops-dispatch/DomainGovernedArtifact])
+    (:primary-key :air-ops-dispatch/entityId)
+    (:required [:air-ops-dispatch/entityId :air-ops-dispatch/notamId :air-ops-dispatch/aerodromeIcao :air-ops-dispatch/severityLevel :air-ops-dispatch/effectiveFrom :air-ops-dispatch/effectiveTo :air-ops-dispatch/isActive])
+    (:invariant "A FlightPlan cannot be filed for an aircraft with any TechLogEntry where isResolved is false and defectSeverity is critical.")
+    (:meaning "prevents flight dispatch when unresolved defects exist on the assigned aircraft"))
+
+  (class :air-ops-dispatch/TechLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:air-ops-dispatch/DomainGovernedArtifact])
+    (:primary-key :air-ops-dispatch/entityId)
+    (:required [:air-ops-dispatch/entityId :air-ops-dispatch/aircraftRegistration :air-ops-dispatch/eventDescription :air-ops-dispatch/defectSeverity :air-ops-dispatch/loggedAt :air-ops-dispatch/isResolved])
+    (:invariant "A FuelOrder's orderQuantityLitres must not exceed the plannedFuelKg converted to litres for the associated FlightPlan.")
+    (:meaning "ensures fuel orders match planned fuel requirements from the flight plan"))
+
+  (class :air-ops-dispatch/FuelOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:air-ops-dispatch/DomainGovernedArtifact])
+    (:primary-key :air-ops-dispatch/entityId)
+    (:required [:air-ops-dispatch/entityId :air-ops-dispatch/aircraftRegistration :air-ops-dispatch/aerodromeIcao :air-ops-dispatch/orderQuantityLitres :air-ops-dispatch/orderedAt :air-ops-dispatch/isDelivered])
+    (:invariant "A PirepReport with observationType of wind-shear or severe-turbulence must have isUrgent set to true.")
+    (:meaning "classifies PIREP reports by urgency level based on observation type and flight level"))
+
+  (class :air-ops-dispatch/PirepReport
+    (:extends [:kotoba/Resource])
+    (:implements [:air-ops-dispatch/DomainGovernedArtifact])
+    (:primary-key :air-ops-dispatch/entityId)
+    (:required [:air-ops-dispatch/entityId :air-ops-dispatch/flightNumber :air-ops-dispatch/observationType :air-ops-dispatch/flightLevel :air-ops-dispatch/reportedAt :air-ops-dispatch/isUrgent])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Pilot Report providing real-time in-flight observations on weather, turbulence, and other conditions."))
+
+  (relation :air-ops-dispatch/flightPlanHasDispatchBrief
+    (:from :air-ops-dispatch/FlightPlan)
+    (:to :air-ops-dispatch/DispatchBrief)
+    (:foreign-key :air-ops-dispatch/entityId))
+
+  (relation :air-ops-dispatch/dispatchBriefReferencesNotam
+    (:from :air-ops-dispatch/DispatchBrief)
+    (:to :air-ops-dispatch/NotamRecord)
+    (:foreign-key :air-ops-dispatch/entityId))
+
+  (relation :air-ops-dispatch/flightPlanAssignedAircraft
+    (:from :air-ops-dispatch/FlightPlan)
+    (:to :air-ops-dispatch/TechLogEntry)
+    (:foreign-key :air-ops-dispatch/entityId))
+
+  (relation :air-ops-dispatch/flightPlanHasFuelOrder
+    (:from :air-ops-dispatch/FlightPlan)
+    (:to :air-ops-dispatch/FuelOrder)
+    (:foreign-key :air-ops-dispatch/entityId))
+
+  (relation :air-ops-dispatch/dispatchBriefIncludesPirep
+    (:from :air-ops-dispatch/DispatchBrief)
+    (:to :air-ops-dispatch/PirepReport)
+    (:foreign-key :air-ops-dispatch/entityId))
+
+  (action :air-ops-dispatch/file-flight-plan
+    (:target :air-ops-dispatch/FlightPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a new ICAO flight plan and marks it as filed for dispatch processing."))
+
+  (action :air-ops-dispatch/release-dispatch-brief
+    (:target :air-ops-dispatch/DispatchBrief)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Releases a dispatch brief to the flight crew, making it available for the upcoming flight."))
+
+  (action :air-ops-dispatch/resolve-tech-log-defect
+    (:target :air-ops-dispatch/TechLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a technical log defect as resolved after maintenance completion."))
+
+  (action :air-ops-dispatch/confirm-fuel-delivery
+    (:target :air-ops-dispatch/FuelOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms that ordered fuel has been delivered to the aircraft."))
+
+  (action :air-ops-dispatch/escalate-urgent-pirep
+    (:target :air-ops-dispatch/PirepReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags an urgent PIREP for immediate attention by the dispatch supervisor."))
+
+)
