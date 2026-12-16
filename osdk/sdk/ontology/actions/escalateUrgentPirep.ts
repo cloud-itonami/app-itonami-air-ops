@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace escalateUrgentPirep {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,12 +47,6 @@ export namespace escalateUrgentPirep {
       nullable: false;
       type: 'integer';
     };
-    flightNumber: {
-      displayName: 'FlightNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -56,11 +56,17 @@ export namespace escalateUrgentPirep {
     isUrgent: {
       displayName: 'IsUrgent';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    observationType: {
-      displayName: 'ObservationType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    phenomenon: {
+      displayName: 'Phenomenon';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -70,6 +76,12 @@ export namespace escalateUrgentPirep {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +98,11 @@ export namespace escalateUrgentPirep {
   };
 
   /**
-   * Flags an urgent PIREP for immediate attention by the dispatch supervisor.
+   * Escalates an urgent pilot report for immediate operational response.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +113,17 @@ export namespace escalateUrgentPirep {
 
     readonly flightLevel: ActionParam.PrimitiveType<'integer'>;
 
-    readonly flightNumber: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUrgent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isUrgent: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly observationType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly phenomenon: ActionParam.PrimitiveType<'string'>;
 
     readonly reportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace escalateUrgentPirep {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Flags an urgent PIREP for immediate attention by the dispatch supervisor.
+     * Escalates an urgent pilot report for immediate operational response.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: escalateUrgentPirep.Params,
@@ -132,29 +148,31 @@ export namespace escalateUrgentPirep {
 }
 
 /**
- * Flags an urgent PIREP for immediate attention by the dispatch supervisor.
+ * Escalates an urgent pilot report for immediate operational response.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} flightLevel
- * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUrgent]
- * @param {ActionParam.PrimitiveType<"string">} observationType
+ * @param {ActionParam.PrimitiveType<"boolean">} isUrgent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} phenomenon
  * @param {ActionParam.PrimitiveType<"timestamp">} [reportedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface escalateUrgentPirep extends ActionDefinition<escalateUrgentPirep.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'escalateUrgentPirep';
-    description: 'Flags an urgent PIREP for immediate attention by the dispatch supervisor.';
+    description: 'Escalates an urgent pilot report for immediate operational response.';
     displayName: 'Escalate Urgent PIREP';
     modifiedEntities: {
       PirepReport: {

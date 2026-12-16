@@ -2,8 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlightPlan } from './FlightPlan.js';
-import type { NotamRecord } from './NotamRecord.js';
-import type { PirepReport } from './PirepReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +17,37 @@ import type {
 
 export namespace DispatchBrief {
   export type PropertyKeys =
+    | 'briefText'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enRouteWeatherSummary'
     | 'entityId'
     | 'executionMode'
-    | 'flightNumber'
     | 'governanceStatus'
     | 'isReleased'
     | 'issuedAt'
-    | 'notamCount'
-    | 'routeDistanceNm'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly flightPlan: $SingleLinkAccessor<FlightPlan>;
-    readonly pirepReports: PirepReport.ObjectSet;
-    readonly referencedNotams: NotamRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BriefText'
+     */
+    readonly briefText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +63,6 @@ export namespace DispatchBrief {
     /**
      *   property status: active
      *
-     *   display name: 'EnRouteWeatherSummary'
-     */
-    readonly enRouteWeatherSummary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -70,12 +72,6 @@ export namespace DispatchBrief {
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlightNumber'
-     */
-    readonly flightNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +93,15 @@ export namespace DispatchBrief {
     /**
      *   property status: active
      *
-     *   display name: 'NotamCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notamCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteDistanceNm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeDistanceNm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +144,7 @@ export interface DispatchBrief extends $ObjectTypeDefinition {
     strictProps: DispatchBrief.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DispatchBrief';
-    description: 'A dispatch briefing document containing route, weather, NOTAM summary, and performance calculations for a flight.';
+    description: 'A dispatch brief issued to the flight crew, summarizing operational parameters and constraints.';
     displayName: 'Dispatch Brief';
     icon: {
       type: 'blueprint';
@@ -157,20 +153,30 @@ export interface DispatchBrief extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       flightPlan: $ObjectMetadata.Link<FlightPlan, false>;
-      pirepReports: $ObjectMetadata.Link<PirepReport, true>;
-      referencedNotams: $ObjectMetadata.Link<NotamRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BriefText'
+       */
+      briefText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +192,6 @@ export interface DispatchBrief extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnRouteWeatherSummary'
-       */
-      enRouteWeatherSummary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -201,12 +201,6 @@ export interface DispatchBrief extends $ObjectTypeDefinition {
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlightNumber'
-       */
-      flightNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +222,15 @@ export interface DispatchBrief extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NotamCount'
+       *   display name: 'OntologyVerificationState'
        */
-      notamCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteDistanceNm'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeDistanceNm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "confirm-fuel-delivery": {
       "apiName": "confirm-fuel-delivery",
-      "description": "Confirms that ordered fuel has been delivered to the aircraft.",
+      "description": "Confirms that a fuel order has been delivered and uplifted.",
       "displayName": "Confirm Fuel Delivery",
       "operations": [
         {
@@ -11,22 +11,13 @@
         }
       ],
       "parameters": {
-        "aerodromeIcao": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AerodromeIcao",
-          "required": true,
-          "typeClasses": []
-        },
-        "aircraftRegistration": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AircraftRegistration",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,21 +109,30 @@
             }
           }
         },
-        "isDelivered": {
+        "isConfirmed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDelivered",
+          "displayName": "IsConfirmed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "orderQuantityLitres": {
+        "orderQuantityKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "OrderQuantityLitres",
+          "displayName": "OrderQuantityKg",
           "required": true,
           "typeClasses": []
         },
@@ -143,6 +143,24 @@
           "description": "",
           "displayName": "OrderedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "supplierCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SupplierCode",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "escalate-urgent-pirep": {
       "apiName": "escalate-urgent-pirep",
-      "description": "Flags an urgent PIREP for immediate attention by the dispatch supervisor.",
+      "description": "Escalates an urgent pilot report for immediate operational response.",
       "displayName": "Escalate Urgent PIREP",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -241,15 +268,6 @@
           "required": true,
           "typeClasses": []
         },
-        "flightNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FlightNumber",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -291,15 +309,24 @@
           },
           "description": "",
           "displayName": "IsUrgent",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "observationType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservationType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "phenomenon": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Phenomenon",
           "required": true,
           "typeClasses": []
         },
@@ -309,6 +336,15 @@
           },
           "description": "",
           "displayName": "ReportedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "file-flight-plan": {
       "apiName": "file-flight-plan",
-      "description": "Files a new ICAO flight plan and marks it as filed for dispatch processing.",
+      "description": "Files a new flight plan with routing, fuel, and performance parameters.",
       "displayName": "File Flight Plan",
       "operations": [
         {
@@ -345,13 +381,22 @@
         }
       ],
       "parameters": {
-        "arrivalAerodrome": {
+        "arrivalIcao": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArrivalAerodrome",
+          "displayName": "ArrivalIcao",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -363,12 +408,12 @@
           "required": true,
           "typeClasses": []
         },
-        "departureAerodrome": {
+        "departureIcao": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DepartureAerodrome",
+          "displayName": "DepartureIcao",
           "required": true,
           "typeClasses": []
         },
@@ -426,164 +471,6 @@
           "required": false,
           "typeClasses": []
         },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "icaoFlightNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IcaoFlightNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "isFiled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFiled",
-          "required": false,
-          "typeClasses": []
-        },
-        "plannedFuelKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PlannedFuelKg",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.file-flight-plan",
-      "status": "ACTIVE"
-    },
-    "release-dispatch-brief": {
-      "apiName": "release-dispatch-brief",
-      "description": "Releases a dispatch brief to the flight crew, making it available for the upcoming flight.",
-      "displayName": "Release Dispatch Brief",
-      "operations": [
-        {
-          "objectTypeApiName": "DispatchBrief",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "enRouteWeatherSummary": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnRouteWeatherSummary",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
         "flightNumber": {
           "dataType": {
             "type": "string"
@@ -628,13 +515,189 @@
             }
           }
         },
+        "isFiled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFiled",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "plannedFuelKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PlannedFuelKg",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.file-flight-plan",
+      "status": "ACTIVE"
+    },
+    "release-dispatch-brief": {
+      "apiName": "release-dispatch-brief",
+      "description": "Releases a dispatch brief to the flight crew after validation.",
+      "displayName": "Release Dispatch Brief",
+      "operations": [
+        {
+          "objectTypeApiName": "DispatchBrief",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "briefText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BriefText",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
         "isReleased": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsReleased",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "issuedAt": {
@@ -643,25 +706,25 @@
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "notamCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "NotamCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "routeDistanceNm": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RouteDistanceNm",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +751,7 @@
     },
     "resolve-tech-log-defect": {
       "apiName": "resolve-tech-log-defect",
-      "description": "Marks a technical log defect as resolved after maintenance completion.",
+      "description": "Marks a tech log defect as resolved after maintenance action.",
       "displayName": "Resolve Tech Log Defect",
       "operations": [
         {
@@ -697,13 +760,22 @@
         }
       ],
       "parameters": {
-        "aircraftRegistration": {
+        "aircraftReg": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AircraftRegistration",
+          "displayName": "AircraftReg",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -715,12 +787,12 @@
           "required": true,
           "typeClasses": []
         },
-        "defectSeverity": {
+        "defectDescription": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DefectSeverity",
+          "displayName": "DefectDescription",
           "required": true,
           "typeClasses": []
         },
@@ -739,15 +811,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventDescription": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventDescription",
           "required": true,
           "typeClasses": []
         },
@@ -819,7 +882,7 @@
           },
           "description": "",
           "displayName": "IsResolved",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "loggedAt": {
@@ -828,6 +891,24 @@
           },
           "description": "",
           "displayName": "LoggedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -856,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-air-ops under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DispatchBrief": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -982,29 +1055,13 @@
           "linkTypeRid": "ri.FlightPlan.flight-plan-has-dispatch-brief.DispatchBrief",
           "objectTypeApiName": "FlightPlan",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "referencedNotams",
-          "cardinality": "MANY",
-          "displayName": "referencedNotams",
-          "linkTypeRid": "ri.DispatchBrief.dispatch-brief-references-notam.NotamRecord",
-          "objectTypeApiName": "NotamRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "pirepReports",
-          "cardinality": "MANY",
-          "displayName": "pirepReports",
-          "linkTypeRid": "ri.DispatchBrief.dispatch-brief-includes-pirep.PirepReport",
-          "objectTypeApiName": "PirepReport",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "DispatchBrief",
         "datasources": [],
-        "description": "A dispatch briefing document containing route, weather, NOTAM summary, and performance calculations for a flight.",
+        "description": "A dispatch brief issued to the flight crew, summarizing operational parameters and constraints.",
         "displayName": "Dispatch Brief",
         "icon": {
           "color": "#2D72D2",
@@ -1014,6 +1071,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "briefText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BriefText",
+            "rid": "ri.DispatchBrief.briefText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DispatchBrief.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1038,18 +1119,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enRouteWeatherSummary": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EnRouteWeatherSummary",
-            "rid": "ri.DispatchBrief.enRouteWeatherSummary",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1068,18 +1137,6 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.DispatchBrief.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flightNumber": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FlightNumber",
-            "rid": "ri.DispatchBrief.flightNumber",
             "status": {
               "type": "active"
             },
@@ -1122,24 +1179,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notamCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "NotamCount",
-            "rid": "ri.DispatchBrief.notamCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DispatchBrief.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeDistanceNm": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RouteDistanceNm",
-            "rid": "ri.DispatchBrief.routeDistanceNm",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DispatchBrief.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1180,7 +1237,7 @@
     "FlightPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1197,11 +1254,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "techLogEntries",
+          "apiName": "notamRecords",
           "cardinality": "MANY",
-          "displayName": "techLogEntries",
-          "linkTypeRid": "ri.FlightPlan.flight-plan-assigned-aircraft.TechLogEntry",
-          "objectTypeApiName": "TechLogEntry",
+          "displayName": "notamRecords",
+          "linkTypeRid": "ri.FlightPlan.flight-plan-references-notam.NotamRecord",
+          "objectTypeApiName": "NotamRecord",
           "status": "ACTIVE"
         },
         {
@@ -1211,13 +1268,49 @@
           "linkTypeRid": "ri.FlightPlan.flight-plan-has-fuel-order.FuelOrder",
           "objectTypeApiName": "FuelOrder",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "techLogEntry",
+          "cardinality": "ONE",
+          "displayName": "techLogEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TechLogEntry.tech-log-entry-for-flight-plan.FlightPlan",
+          "objectTypeApiName": "TechLogEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "pirepReport",
+          "cardinality": "ONE",
+          "displayName": "pirepReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PirepReport.pirep-report-for-flight-plan.FlightPlan",
+          "objectTypeApiName": "PirepReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-ops-dispatch-to-repository-anchor.FlightPlan",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-ops-dispatch-to-canonical-parent.FlightPlan",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "FlightPlan",
         "datasources": [],
-        "description": "A filed ICAO flight plan for a specific flight leg, containing routing, fuel, and performance data.",
+        "description": "A filed flight plan for a specific flight leg, containing routing, fuel, and performance data.",
         "displayName": "Flight Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1227,12 +1320,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "arrivalAerodrome": {
+          "arrivalIcao": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArrivalAerodrome",
-            "rid": "ri.FlightPlan.arrivalAerodrome",
+            "displayName": "ArrivalIcao",
+            "rid": "ri.FlightPlan.arrivalIcao",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlightPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1251,12 +1356,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "departureAerodrome": {
+          "departureIcao": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DepartureAerodrome",
-            "rid": "ri.FlightPlan.departureAerodrome",
+            "displayName": "DepartureIcao",
+            "rid": "ri.FlightPlan.departureIcao",
             "status": {
               "type": "active"
             },
@@ -1311,24 +1416,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "flightNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.FlightPlan.governanceStatus",
+            "displayName": "FlightNumber",
+            "rid": "ri.FlightPlan.flightNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "icaoFlightNumber": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IcaoFlightNumber",
-            "rid": "ri.FlightPlan.icaoFlightNumber",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FlightPlan.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1347,12 +1452,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlightPlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "plannedFuelKg": {
             "dataType": {
               "type": "double"
             },
             "displayName": "PlannedFuelKg",
             "rid": "ri.FlightPlan.plannedFuelKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlightPlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1393,7 +1522,7 @@
     "FuelOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1415,7 +1544,7 @@
         "aliases": [],
         "apiName": "FuelOrder",
         "datasources": [],
-        "description": "A fuel uplift order for a specific aircraft at a given aerodrome, tracking quantity and delivery status.",
+        "description": "A fuel uplift order placed for a specific flight or aircraft.",
         "displayName": "Fuel Order",
         "icon": {
           "color": "#2D72D2",
@@ -1425,24 +1554,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aerodromeIcao": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AerodromeIcao",
-            "rid": "ri.FuelOrder.aerodromeIcao",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "aircraftRegistration": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AircraftRegistration",
-            "rid": "ri.FuelOrder.aircraftRegistration",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FuelOrder.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1509,24 +1626,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDelivered": {
+          "isConfirmed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDelivered",
-            "rid": "ri.FuelOrder.isDelivered",
+            "displayName": "IsConfirmed",
+            "rid": "ri.FuelOrder.isConfirmed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orderQuantityLitres": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FuelOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orderQuantityKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "OrderQuantityLitres",
-            "rid": "ri.FuelOrder.orderQuantityLitres",
+            "displayName": "OrderQuantityKg",
+            "rid": "ri.FuelOrder.orderQuantityKg",
             "status": {
               "type": "active"
             },
@@ -1539,6 +1668,30 @@
             },
             "displayName": "OrderedAt",
             "rid": "ri.FuelOrder.orderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FuelOrder.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supplierCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SupplierCode",
+            "rid": "ri.FuelOrder.supplierCode",
             "status": {
               "type": "active"
             },
@@ -1579,7 +1732,7 @@
     "NotamRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1588,12 +1741,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "dispatchBrief",
+          "apiName": "flightPlan",
           "cardinality": "ONE",
-          "displayName": "dispatchBrief",
+          "displayName": "flightPlan",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DispatchBrief.dispatch-brief-references-notam.NotamRecord",
-          "objectTypeApiName": "DispatchBrief",
+          "linkTypeRid": "ri.FlightPlan.flight-plan-references-notam.NotamRecord",
+          "objectTypeApiName": "FlightPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1601,7 +1754,7 @@
         "aliases": [],
         "apiName": "NotamRecord",
         "datasources": [],
-        "description": "A Notice to Air Missions entry providing critical aeronautical information for a specific aerodrome or airspace.",
+        "description": "A Notice to Air Missions record providing critical aeronautical information.",
         "displayName": "NOTAM Record",
         "icon": {
           "color": "#2D72D2",
@@ -1611,12 +1764,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aerodromeIcao": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AerodromeIcao",
-            "rid": "ri.NotamRecord.aerodromeIcao",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NotamRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1707,12 +1860,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "locationIcao": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.NotamRecord.isActive",
+            "displayName": "LocationIcao",
+            "rid": "ri.NotamRecord.locationIcao",
             "status": {
               "type": "active"
             },
@@ -1731,12 +1884,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityLevel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeverityLevel",
-            "rid": "ri.NotamRecord.severityLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NotamRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NotamRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.NotamRecord.severity",
             "status": {
               "type": "active"
             },
@@ -1777,7 +1954,7 @@
     "PirepReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1786,12 +1963,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "dispatchBrief",
-          "cardinality": "ONE",
-          "displayName": "dispatchBrief",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DispatchBrief.dispatch-brief-includes-pirep.PirepReport",
-          "objectTypeApiName": "DispatchBrief",
+          "apiName": "flightPlans",
+          "cardinality": "MANY",
+          "displayName": "flightPlans",
+          "linkTypeRid": "ri.PirepReport.pirep-report-for-flight-plan.FlightPlan",
+          "objectTypeApiName": "FlightPlan",
           "status": "ACTIVE"
         }
       ],
@@ -1799,7 +1975,7 @@
         "aliases": [],
         "apiName": "PirepReport",
         "datasources": [],
-        "description": "A Pilot Report providing real-time in-flight observations on weather, turbulence, and other conditions.",
+        "description": "A Pilot Report providing real-time in-flight observations such as weather or turbulence.",
         "displayName": "PIREP Report",
         "icon": {
           "color": "#2D72D2",
@@ -1809,6 +1985,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PirepReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1869,18 +2057,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flightNumber": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FlightNumber",
-            "rid": "ri.PirepReport.flightNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1905,12 +2081,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservationType",
-            "rid": "ri.PirepReport.observationType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PirepReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "phenomenon": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Phenomenon",
+            "rid": "ri.PirepReport.phenomenon",
             "status": {
               "type": "active"
             },
@@ -1923,6 +2111,18 @@
             },
             "displayName": "ReportedAt",
             "rid": "ri.PirepReport.reportedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PirepReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1963,7 +2163,7 @@
     "TechLogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1972,11 +2172,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "flightPlan",
-          "cardinality": "ONE",
-          "displayName": "flightPlan",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FlightPlan.flight-plan-assigned-aircraft.TechLogEntry",
+          "apiName": "flightPlans",
+          "cardinality": "MANY",
+          "displayName": "flightPlans",
+          "linkTypeRid": "ri.TechLogEntry.tech-log-entry-for-flight-plan.FlightPlan",
           "objectTypeApiName": "FlightPlan",
           "status": "ACTIVE"
         }
@@ -1985,8 +2184,8 @@
         "aliases": [],
         "apiName": "TechLogEntry",
         "datasources": [],
-        "description": "An aircraft technical log entry recording maintenance events, defects, or serviceable status.",
-        "displayName": "Technical Log Entry",
+        "description": "A technical log entry recording aircraft maintenance or defect findings.",
+        "displayName": "Tech Log Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1995,12 +2194,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "aircraftRegistration": {
+          "aircraftReg": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AircraftRegistration",
-            "rid": "ri.TechLogEntry.aircraftRegistration",
+            "displayName": "AircraftReg",
+            "rid": "ri.TechLogEntry.aircraftReg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TechLogEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2019,12 +2230,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "defectSeverity": {
+          "defectDescription": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DefectSeverity",
-            "rid": "ri.TechLogEntry.defectSeverity",
+            "displayName": "DefectDescription",
+            "rid": "ri.TechLogEntry.defectDescription",
             "status": {
               "type": "active"
             },
@@ -2049,18 +2260,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.TechLogEntry.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventDescription": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventDescription",
-            "rid": "ri.TechLogEntry.eventDescription",
             "status": {
               "type": "active"
             },
@@ -2115,6 +2314,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TechLogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TechLogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2145,54 +2368,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airOpsDispatchGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "airOpsDispatchGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.air-ops-dispatch-to-repository-anchor.FlightPlan",
+          "objectTypeApiName": "FlightPlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "airOpsDispatchDomainItems",
+          "cardinality": "MANY",
+          "displayName": "airOpsDispatchDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.air-ops-dispatch-to-canonical-parent.FlightPlan",
+          "objectTypeApiName": "FlightPlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAirOps",
-    "description": "Ontology for airline flight operations and dispatch covering flight plan filing, dispatch briefs, NOTAMs, weather briefings, technical logs, fuel orders, PIREPs, and real-time flight monitoring.",
-    "displayName": "Air Flight Operations Ontology",
+    "description": "Ontology for airline flight operations and dispatch covering flight plan filing, dispatch briefs, NOTAM records, technical logs, fuel orders, and PIREP reports.",
+    "displayName": "Air Flight Operations",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-air-ops-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

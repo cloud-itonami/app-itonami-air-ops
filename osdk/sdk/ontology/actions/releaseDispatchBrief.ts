@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace releaseDispatchBrief {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    briefText: {
+      displayName: 'BriefText';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace releaseDispatchBrief {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    enRouteWeatherSummary: {
-      displayName: 'EnRouteWeatherSummary';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -41,12 +47,6 @@ export namespace releaseDispatchBrief {
       nullable: false;
       type: 'string';
     };
-    flightNumber: {
-      displayName: 'FlightNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -56,26 +56,26 @@ export namespace releaseDispatchBrief {
     isReleased: {
       displayName: 'IsReleased';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
     issuedAt: {
       displayName: 'IssuedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    notamCount: {
-      displayName: 'NotamCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    routeDistanceNm: {
-      displayName: 'RouteDistanceNm';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +92,30 @@ export namespace releaseDispatchBrief {
   };
 
   /**
-   * Releases a dispatch brief to the flight crew, making it available for the upcoming flight.
+   * Releases a dispatch brief to the flight crew after validation.
    */
   export interface Params {
+    readonly briefText: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly enRouteWeatherSummary: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly flightNumber: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReleased?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isReleased: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly notamCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routeDistanceNm: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace releaseDispatchBrief {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Releases a dispatch brief to the flight crew, making it available for the upcoming flight.
+     * Releases a dispatch brief to the flight crew after validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: releaseDispatchBrief.Params,
@@ -140,30 +140,30 @@ export namespace releaseDispatchBrief {
 }
 
 /**
- * Releases a dispatch brief to the flight crew, making it available for the upcoming flight.
+ * Releases a dispatch brief to the flight crew after validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} briefText
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} enRouteWeatherSummary
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} flightNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReleased]
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [notamCount]
- * @param {ActionParam.PrimitiveType<"double">} routeDistanceNm
+ * @param {ActionParam.PrimitiveType<"boolean">} isReleased
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface releaseDispatchBrief extends ActionDefinition<releaseDispatchBrief.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'releaseDispatchBrief';
-    description: 'Releases a dispatch brief to the flight crew, making it available for the upcoming flight.';
+    description: 'Releases a dispatch brief to the flight crew after validation.';
     displayName: 'Release Dispatch Brief';
     modifiedEntities: {
       DispatchBrief: {

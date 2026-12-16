@@ -17,30 +17,38 @@ import type {
 
 export namespace TechLogEntry {
   export type PropertyKeys =
-    | 'aircraftRegistration'
+    | 'aircraftReg'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectSeverity'
+    | 'defectDescription'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventDescription'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
     | 'loggedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly flightPlan: $SingleLinkAccessor<FlightPlan>;
+    readonly flightPlans: FlightPlan.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AircraftRegistration'
+     *   display name: 'AircraftReg'
      */
-    readonly aircraftRegistration: $PropType['string'] | undefined;
+    readonly aircraftReg: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +58,9 @@ export namespace TechLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'DefectSeverity'
+     *   display name: 'DefectDescription'
      */
-    readonly defectSeverity: $PropType['string'] | undefined;
+    readonly defectDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,12 +73,6 @@ export namespace TechLogEntry {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventDescription'
-     */
-    readonly eventDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +97,18 @@ export namespace TechLogEntry {
      *   display name: 'LoggedAt'
      */
     readonly loggedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface TechLogEntry extends $ObjectTypeDefinition {
     strictProps: TechLogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TechLogEntry';
-    description: 'An aircraft technical log entry recording maintenance events, defects, or serviceable status.';
-    displayName: 'Technical Log Entry';
+    description: 'A technical log entry recording aircraft maintenance or defect findings.';
+    displayName: 'Tech Log Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface TechLogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      flightPlan: $ObjectMetadata.Link<FlightPlan, false>;
+      flightPlans: $ObjectMetadata.Link<FlightPlan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,15 @@ export interface TechLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AircraftRegistration'
+       *   display name: 'AircraftReg'
        */
-      aircraftRegistration: $PropertyDef<'string', 'nullable', 'single'>;
+      aircraftReg: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +193,9 @@ export interface TechLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectSeverity'
+       *   display name: 'DefectDescription'
        */
-      defectSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      defectDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +208,6 @@ export interface TechLogEntry extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventDescription'
-       */
-      eventDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +232,18 @@ export interface TechLogEntry extends $ObjectTypeDefinition {
        *   display name: 'LoggedAt'
        */
       loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
