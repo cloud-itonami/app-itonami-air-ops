@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace confirmFuelDelivery {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aerodromeIcao: {
-      displayName: 'AerodromeIcao';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    aircraftRegistration: {
-      displayName: 'AircraftRegistration';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +47,17 @@ export namespace confirmFuelDelivery {
       nullable: false;
       type: 'string';
     };
-    isDelivered: {
-      displayName: 'IsDelivered';
+    isConfirmed: {
+      displayName: 'IsConfirmed';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     orderedAt: {
       displayName: 'OrderedAt';
@@ -65,11 +65,23 @@ export namespace confirmFuelDelivery {
       nullable: true;
       type: 'timestamp';
     };
-    orderQuantityLitres: {
-      displayName: 'OrderQuantityLitres';
+    orderQuantityKg: {
+      displayName: 'OrderQuantityKg';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    supplierCode: {
+      displayName: 'SupplierCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,10 @@ export namespace confirmFuelDelivery {
   };
 
   /**
-   * Confirms that ordered fuel has been delivered to the aircraft.
+   * Confirms that a fuel order has been delivered and uplifted.
    */
   export interface Params {
-    readonly aerodromeIcao: ActionParam.PrimitiveType<'string'>;
-
-    readonly aircraftRegistration: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +113,17 @@ export namespace confirmFuelDelivery {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isConfirmed: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly orderedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly orderQuantityLitres: ActionParam.PrimitiveType<'double'>;
+    readonly orderQuantityKg: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly supplierCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace confirmFuelDelivery {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Confirms that ordered fuel has been delivered to the aircraft.
+     * Confirms that a fuel order has been delivered and uplifted.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmFuelDelivery.Params,
@@ -132,29 +148,31 @@ export namespace confirmFuelDelivery {
 }
 
 /**
- * Confirms that ordered fuel has been delivered to the aircraft.
+ * Confirms that a fuel order has been delivered and uplifted.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} aerodromeIcao
- * @param {ActionParam.PrimitiveType<"string">} aircraftRegistration
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
+ * @param {ActionParam.PrimitiveType<"boolean">} isConfirmed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [orderedAt]
- * @param {ActionParam.PrimitiveType<"double">} orderQuantityLitres
+ * @param {ActionParam.PrimitiveType<"double">} orderQuantityKg
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} supplierCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface confirmFuelDelivery extends ActionDefinition<confirmFuelDelivery.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmFuelDelivery';
-    description: 'Confirms that ordered fuel has been delivered to the aircraft.';
+    description: 'Confirms that a fuel order has been delivered and uplifted.';
     displayName: 'Confirm Fuel Delivery';
     modifiedEntities: {
       FuelOrder: {

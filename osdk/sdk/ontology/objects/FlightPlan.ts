@@ -2,8 +2,12 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DispatchBrief } from './DispatchBrief.js';
-import type { TechLogEntry } from './TechLogEntry.js';
+import type { NotamRecord } from './NotamRecord.js';
 import type { FuelOrder } from './FuelOrder.js';
+import type { TechLogEntry } from './TechLogEntry.js';
+import type { PirepReport } from './PirepReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +23,46 @@ import type {
 
 export namespace FlightPlan {
   export type PropertyKeys =
-    | 'arrivalAerodrome'
+    | 'arrivalIcao'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'departureAerodrome'
+    | 'departureIcao'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'filedAt'
+    | 'flightNumber'
     | 'governanceStatus'
-    | 'icaoFlightNumber'
     | 'isFiled'
+    | 'ontologyVerificationState'
     | 'plannedFuelKg'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly dispatchBriefs: DispatchBrief.ObjectSet;
     readonly fuelOrders: FuelOrder.ObjectSet;
-    readonly techLogEntries: TechLogEntry.ObjectSet;
+    readonly notamRecords: NotamRecord.ObjectSet;
+    readonly pirepReport: $SingleLinkAccessor<PirepReport>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly techLogEntry: $SingleLinkAccessor<TechLogEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArrivalAerodrome'
+     *   display name: 'ArrivalIcao'
      */
-    readonly arrivalAerodrome: $PropType['string'] | undefined;
+    readonly arrivalIcao: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +72,9 @@ export namespace FlightPlan {
     /**
      *   property status: active
      *
-     *   display name: 'DepartureAerodrome'
+     *   display name: 'DepartureIcao'
      */
-    readonly departureAerodrome: $PropType['string'] | undefined;
+    readonly departureIcao: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +102,15 @@ export namespace FlightPlan {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'FlightNumber'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly flightNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IcaoFlightNumber'
+     *   display name: 'GovernanceStatus'
      */
-    readonly icaoFlightNumber: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,9 +120,21 @@ export namespace FlightPlan {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlannedFuelKg'
      */
     readonly plannedFuelKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +177,7 @@ export interface FlightPlan extends $ObjectTypeDefinition {
     strictProps: FlightPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FlightPlan';
-    description: 'A filed ICAO flight plan for a specific flight leg, containing routing, fuel, and performance data.';
+    description: 'A filed flight plan for a specific flight leg, containing routing, fuel, and performance data.';
     displayName: 'Flight Plan';
     icon: {
       type: 'blueprint';
@@ -157,15 +186,19 @@ export interface FlightPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       dispatchBriefs: $ObjectMetadata.Link<DispatchBrief, true>;
       fuelOrders: $ObjectMetadata.Link<FuelOrder, true>;
-      techLogEntries: $ObjectMetadata.Link<TechLogEntry, true>;
+      notamRecords: $ObjectMetadata.Link<NotamRecord, true>;
+      pirepReport: $ObjectMetadata.Link<PirepReport, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      techLogEntry: $ObjectMetadata.Link<TechLogEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +207,15 @@ export interface FlightPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArrivalAerodrome'
+       *   display name: 'ArrivalIcao'
        */
-      arrivalAerodrome: $PropertyDef<'string', 'nullable', 'single'>;
+      arrivalIcao: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +225,9 @@ export interface FlightPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepartureAerodrome'
+       *   display name: 'DepartureIcao'
        */
-      departureAerodrome: $PropertyDef<'string', 'nullable', 'single'>;
+      departureIcao: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +255,15 @@ export interface FlightPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'FlightNumber'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      flightNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IcaoFlightNumber'
+       *   display name: 'GovernanceStatus'
        */
-      icaoFlightNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +273,21 @@ export interface FlightPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlannedFuelKg'
        */
       plannedFuelKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

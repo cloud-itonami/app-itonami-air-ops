@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispatchBrief } from './DispatchBrief.js';
+import type { FlightPlan } from './FlightPlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +17,7 @@ import type {
 
 export namespace NotamRecord {
   export type PropertyKeys =
-    | 'aerodromeIcao'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'effectiveFrom'
     | 'effectiveTo'
@@ -25,23 +25,25 @@ export namespace NotamRecord {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'locationIcao'
     | 'notamId'
-    | 'severityLevel'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatchBrief: $SingleLinkAccessor<DispatchBrief>;
+    readonly flightPlan: $SingleLinkAccessor<FlightPlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AerodromeIcao'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aerodromeIcao: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +89,9 @@ export namespace NotamRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LocationIcao'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly locationIcao: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +101,21 @@ export namespace NotamRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface NotamRecord extends $ObjectTypeDefinition {
     strictProps: NotamRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NotamRecord';
-    description: 'A Notice to Air Missions entry providing critical aeronautical information for a specific aerodrome or airspace.';
+    description: 'A Notice to Air Missions record providing critical aeronautical information.';
     displayName: 'NOTAM Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface NotamRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchBrief: $ObjectMetadata.Link<DispatchBrief, false>;
+      flightPlan: $ObjectMetadata.Link<FlightPlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,9 @@ export interface NotamRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AerodromeIcao'
+       *   display name: 'CanonicalTargetId'
        */
-      aerodromeIcao: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +230,9 @@ export interface NotamRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LocationIcao'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      locationIcao: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +242,21 @@ export interface NotamRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

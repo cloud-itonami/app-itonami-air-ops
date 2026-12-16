@@ -17,16 +17,18 @@ import type {
 
 export namespace FuelOrder {
   export type PropertyKeys =
-    | 'aerodromeIcao'
-    | 'aircraftRegistration'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
+    | 'isConfirmed'
+    | 'ontologyVerificationState'
     | 'orderedAt'
-    | 'orderQuantityLitres'
+    | 'orderQuantityKg'
+    | 'repositoryAnchorId'
+    | 'supplierCode'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,15 +40,9 @@ export namespace FuelOrder {
     /**
      *   property status: active
      *
-     *   display name: 'AerodromeIcao'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly aerodromeIcao: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AircraftRegistration'
-     */
-    readonly aircraftRegistration: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +76,15 @@ export namespace FuelOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'IsConfirmed'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +94,21 @@ export namespace FuelOrder {
     /**
      *   property status: active
      *
-     *   display name: 'OrderQuantityLitres'
+     *   display name: 'OrderQuantityKg'
      */
-    readonly orderQuantityLitres: $PropType['double'] | undefined;
+    readonly orderQuantityKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupplierCode'
+     */
+    readonly supplierCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface FuelOrder extends $ObjectTypeDefinition {
     strictProps: FuelOrder.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FuelOrder';
-    description: 'A fuel uplift order for a specific aircraft at a given aerodrome, tracking quantity and delivery status.';
+    description: 'A fuel uplift order placed for a specific flight or aircraft.';
     displayName: 'Fuel Order';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface FuelOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       flightPlan: $ObjectMetadata.Link<FlightPlan, false>;
@@ -161,15 +175,9 @@ export interface FuelOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AerodromeIcao'
+       *   display name: 'CanonicalTargetId'
        */
-      aerodromeIcao: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AircraftRegistration'
-       */
-      aircraftRegistration: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +211,15 @@ export interface FuelOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'IsConfirmed'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +229,21 @@ export interface FuelOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrderQuantityLitres'
+       *   display name: 'OrderQuantityKg'
        */
-      orderQuantityLitres: $PropertyDef<'double', 'nullable', 'single'>;
+      orderQuantityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupplierCode'
+       */
+      supplierCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
